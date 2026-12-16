@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # meshkeep
 
+Meshkeep adds guaranteed delivery to MeshCore private channels for event organisers. Guides for organisers and members: https://meshkeep.github.io/guides/. Design: https://github.com/meshkeep/meshkeep-spec.
+
+In Meshkeep terms this is an always-on storing proxy for one companion radio. It is not a depot and gives no delivery guarantee.
+
 meshkeep keeps your MeshCore companion radio connected all the time, stores every message it receives, and lets several devices use it at once.
 
 A companion radio talks to one app at a time and only holds a handful of messages while no app is connected. Phones drop that connection constantly. meshkeep sits between the radio and your devices:
