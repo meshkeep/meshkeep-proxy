@@ -239,6 +239,17 @@ impl Store {
         Ok(db.last_insert_rowid())
     }
 
+    /// The command queue and DM acknowledgement timers died with the last
+    /// process. Keep the ack CRC so a late acknowledgement can still arrive.
+    pub(crate) fn recover_outbound(&self) -> rusqlite::Result<()> {
+        self.db().execute(
+            "UPDATE messages SET status = 'unconfirmed'
+             WHERE direction = 'out' AND (status = 'sending' OR (kind = 'dm' AND status = 'sent'))",
+            [],
+        )?;
+        Ok(())
+    }
+
     /// Record an outgoing message. Returns the id.
     #[allow(clippy::too_many_arguments)]
     pub fn insert_outbound(
