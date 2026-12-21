@@ -78,6 +78,8 @@ If you would rather use one port for several devices with fixed addresses, set `
 
 Open `http://<machine>:8080`. It works on phones, tablets and desktops: channels, direct conversations and rooms on the left, full history, sending, and delivery status (delivered for DMs, repeats heard for channel messages). Every open browser updates live.
 
+If the proxy restarts during a send or while waiting for a direct message acknowledgement, the web interface shows "Not confirmed". The message may have gone out. The proxy does not resend it automatically. A late acknowledgement can still change the label to "Delivered".
+
 Sign-in uses the single password from the config. On a network you fully trust you can set `auth = false` under `[web]` instead; then the interface only answers when reached by IP address or a local name (such as `pi`, `meshkeep.local` or `meshkeep.lan`).
 
 ## Limitations

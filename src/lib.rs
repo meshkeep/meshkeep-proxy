@@ -65,6 +65,10 @@ pub async fn start(cfg: Config, clock: SharedClock) -> Result<Running, String> {
     let store =
         Store::open(&db).map_err(|e| format!("cannot open database {}: {e}", db.display()))?;
 
+    store
+        .recover_outbound()
+        .map_err(|e| format!("cannot recover outgoing messages: {e}"))?;
+
     // Every configured listener gets its cursor now, so messages that arrive
     // before its device first connects are kept for it.
     let max = store.max_message_id();

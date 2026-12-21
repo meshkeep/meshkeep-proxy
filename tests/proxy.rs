@@ -430,6 +430,37 @@ async fn app_sent_dm_is_recorded_and_confirmed() {
 }
 
 #[tokio::test]
+async fn restart_resolves_interrupted_sends_and_still_accepts_a_late_ack() {
+    let dir = temp_dir();
+    let store = meshkeep::store::Store::open(&dir.join("meshkeep.db")).unwrap();
+    let record = |kind: p::MsgKind, status| {
+        store
+            .insert_outbound("test", kind, 1, 1, None, "hello", status, None)
+            .unwrap()
+    };
+    let interrupted = record(p::MsgKind::Channel, "sending");
+    let pending = record(p::MsgKind::Direct, "sending");
+    store.set_status(pending, "sent", Some(42));
+    let sent = record(p::MsgKind::Channel, "sent");
+    let delivered = record(p::MsgKind::Direct, "delivered");
+    drop(store);
+
+    let rig = Rig::start_with(RigOpts {
+        dir: Some(dir),
+        ..Default::default()
+    })
+    .await;
+    let store = &rig.mk.store;
+    let status = |id| store.message(id).unwrap().status.unwrap();
+    assert_eq!(status(interrupted), "unconfirmed");
+    assert_eq!(status(pending), "unconfirmed");
+    assert_eq!(status(sent), "sent");
+    assert_eq!(status(delivered), "delivered");
+    assert_eq!(store.confirm_ack(42), Some(pending));
+    assert_eq!(status(pending), "delivered");
+}
+
+#[tokio::test]
 async fn store_survives_restart() {
     let dir = temp_dir();
     let keep = dir.clone();
