@@ -194,29 +194,6 @@ async fn login_page(State(s): State<WebState>, headers: HeaderMap) -> Response {
     html(LOGIN_HTML.replace("{{ERROR}}", ""))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::local_host;
-
-    #[test]
-    fn local_hosts() {
-        for h in [
-            "192.168.1.5:8080",
-            "[::1]:8080",
-            "localhost:8080",
-            "pi:8080",
-            "meshkeep.lan",
-            "box.local:80",
-            "10.0.0.1",
-        ] {
-            assert!(local_host(h), "{h}");
-        }
-        for h in ["evil.example.com", "evil.com:8080", "1.2.3.4.nip.io"] {
-            assert!(!local_host(h), "{h}");
-        }
-    }
-}
-
 #[derive(Deserialize)]
 struct LoginForm {
     password: String,
@@ -405,6 +382,29 @@ async fn pump_events(mut sock: WebSocket, mut rx: broadcast::Receiver<Event>) {
                 Some(Ok(WsMessage::Close(_))) | None | Some(Err(_)) => return,
                 _ => {}
             },
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::local_host;
+
+    #[test]
+    fn local_hosts() {
+        for h in [
+            "192.168.1.5:8080",
+            "[::1]:8080",
+            "localhost:8080",
+            "pi:8080",
+            "meshkeep.lan",
+            "box.local:80",
+            "10.0.0.1",
+        ] {
+            assert!(local_host(h), "{h}");
+        }
+        for h in ["evil.example.com", "evil.com:8080", "1.2.3.4.nip.io"] {
+            assert!(!local_host(h), "{h}");
         }
     }
 }
