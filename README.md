@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # meshkeep
 
-Meshkeep adds guaranteed delivery to MeshCore private channels for event organisers. Guides for organisers and members: https://meshkeep.github.io/guides/. Design: https://github.com/meshkeep/meshkeep-spec.
+This independent proxy keeps local history for a companion. The proposed handover service does not depend on it.
+
+[Local handover design](https://meshkeep.github.io/how-it-works.html) · [Test results](https://meshkeep.github.io/status.html) · [Earlier trial guides](https://meshkeep.github.io/guides/)
 
 In Meshkeep terms this is an always-on storing proxy for one companion radio. It is not a depot and gives no delivery guarantee.
 
